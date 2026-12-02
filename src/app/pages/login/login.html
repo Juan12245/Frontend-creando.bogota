@@ -1,0 +1,51 @@
+<form [formGroup]="form" (ngSubmit)="ingresar()">
+  <fieldset id="login" class="login-modal-box">
+    <div class="login-header">
+      <h3>Bienvenido de vuelta</h3>
+      <button type="button" class="btn-cerrar-login" (click)="cerrarModal()">x</button>
+    </div>
+
+    <div class="error-message" *ngIf="error()">
+      {{ error() }}
+    </div>
+
+    <div class="login-info">
+      <label for="email">Usuario:</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="correo"
+        formControlName="email"
+      />
+    </div>
+
+    <div class="login-info">
+      <label for="password">Contraseña:</label>
+      <div class="password-wrapper">
+        <input
+          [type]="mostrarPassword() ? 'text' : 'password'"
+          id="password"
+          placeholder="contraseña"
+          formControlName="password"
+        />
+        <button
+          type="button"
+          class="btn-toggle-password"
+          (click)="alternarPassword()"
+        >
+          {{ mostrarPassword() ? 'Ocultar' : 'Ver' }}
+        </button>
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="login-info boton-fondo-rosado"
+      [disabled]="cargando()"
+    >
+      {{ cargando() ? 'Ingresando...' : 'Ingresar' }}
+    </button>
+
+    <a href="#">¿Olvidó su contraseña?</a>
+  </fieldset>
+</form>

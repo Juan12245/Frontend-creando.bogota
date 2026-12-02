@@ -1,0 +1,109 @@
+
+    <!--=============================HEADER==================================-->
+        <header> 
+                <p>Envios a toda colombia</p>
+            
+                <p>♥   Hecho con amor en Bogotá  ♥</p>
+            
+        </header>
+    <!--=============================NAV================================================-->
+        <nav class="navbar Menu navbar-expand-lg bg-body-tertiary fw-bold sticky-top">
+  <div class="container-fluid mx-1 align-items-center">
+
+        <img class="m-1" id="logo-nav" src="Logo creando.bogota/logo creando.bogota png.png">
+
+    
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-start" id="navbarNavDropdown">
+           
+                <ul class="navbar-nav justify-content-evenly align-items-center">
+           
+                    <li class="d-flex gap-3">
+
+<!--USUARIO NO AUTENTICADO-->
+
+             <ng-container *ngIf="!AuthService.isAuthenticated()">
+
+                     <button
+                        id="btn-Login"
+                        type="button"
+                        class="boton-login-register"
+                        (click)="authModalService.openLogin()"
+                        >
+                        Ingresar
+                    </button>
+            
+                    <button 
+                        id="btn-register"
+                        type="button" 
+                        class="boton-login-register" 
+                        (click)="authModalService.openRegister()"
+                        >Registrate 
+                        
+                    </button>
+
+             </ng-container>
+
+<!--USUARIO YA AUTENTICADO-->
+            <ng-container *ngIf="AuthService.isAuthenticated()">
+                        <button 
+                        id="btn-Logout" 
+                        class="boton-login-register" 
+                        (click)="logout()">Cerrar session 
+                        
+                        </button>
+             </ng-container>
+
+
+                </li>
+           
+
+                    <li class="nav-item">
+                    <a class="nav-link" routerLink="/home">INICIO</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" routerLink="/moldes">MOLDES</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" routerLink="/munecos">MUÑECOS</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" routerLink="/kits">KITS</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" routerLink="/accesorios">ACCESORIOS</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" routerLink="/tutoriales">TUTORIALES</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" routerLink="/contacto">CONTACTO</a>
+                    </li>
+                    
+                    <li>
+                    <a
+                        class="carrito-link"
+                        style="cursor: pointer;"
+                        (click)="irACarrito()"
+                    >
+                        <img src="iconos/carrito.png" alt="carrito">
+
+                        @if (cartService.cantidadTotal() > 0) {
+                        <span class="carrito-contador">
+                            {{ cartService.cantidadTotal() }}
+                        </span>
+                        }
+                    </a>
+                    </li>
+                </ul>
+           
+        </div>
+  
+
+    
+    </div>
+</nav>
+

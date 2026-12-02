@@ -1,0 +1,59 @@
+.tareas{
+     margin: 20px;
+     display: flex;
+    
+}
+.tarea{
+    display: flex;
+    flex-direction: column;
+    max-width: 30%;
+    min-width: 100px;
+    flex-wrap: wrap;
+    text-align: center;
+    gap: 10px;
+    padding: 10PX;
+    background-color: rgb(253, 237, 240);
+    border: none;
+    border-radius: 10px;
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.336);
+    flex-grow: 3;
+   
+ 
+}
+.botones{
+    display: flex;
+     gap: 10px;
+     justify-content: space-evenly;  
+     ;}
+
+.tarea-pendiente{
+    background-color: rgb(255, 215, 140);
+    color: rgb(0, 0, 0);
+    border-radius:3px ;
+
+}
+.tarea-complatada{
+    background-color: rgb(105, 255, 105);
+    color: rgb(0, 0, 0);
+    
+}
+.eliminar{
+    background-color: red;
+    text-decoration: bold;
+    color:aliceblue;
+    border: none;
+    padding: 5px;
+    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.377);
+    border-radius: 6px;
+}
+
+
+.btn-reabrir-completar-tarea{
+    background-color: green;
+    text-decoration: bold;
+     color:aliceblue;
+    border: none;
+    padding: 5px;
+     box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.377);
+    border-radius: 6px;
+}

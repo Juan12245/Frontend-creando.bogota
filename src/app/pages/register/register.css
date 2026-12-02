@@ -1,0 +1,89 @@
+h3{
+    text-align: center;
+}
+#register {
+     height: 550px;
+    width:100%;
+    padding: 2px 30px;
+    margin: auto;
+    margin-top: 20px;
+     justify-content: space-evenly;
+    display:flex ;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 20px;
+    border: 2px black solid;
+  
+}
+.register-info{
+    display: flex;
+    flex-direction: column;
+    gap:5px;
+
+}
+button{
+    cursor: pointer;
+}
+.boton-fondo-rosado{
+    width: 100%;
+    padding: 10px 10px;
+    background-color: #db8281;
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+
+.register-modal-box {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  border: none;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.register-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.btn-cerrar-register {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #555;
+}
+.error-message{
+  color: red;
+}
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 72px; /* Espacio para que el texto no quede debajo del botón */
+  box-sizing: border-box;
+}
+
+.btn-toggle-password {
+  position: absolute;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: #666;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.btn-toggle-password:hover {
+  color: #e8a7a6; /* Combina con el rosado de tus botones */
+}

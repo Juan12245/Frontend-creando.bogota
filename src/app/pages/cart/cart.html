@@ -1,0 +1,79 @@
+<section id="carrito-temporal">
+  @if (cartService.carrito().length === 0) {
+    <div id="carrito-vacio">
+      <h3 class="texto-centrado">Tu carrito esta vacio</h3>
+      <img class="img-carrito-vacio" src="iconos/carrito.png" alt="Carrito vacio">
+    </div>
+  } @else {
+    <div id="productos-carrito">
+      @for (producto of cartService.carrito(); track producto.id) {
+        <div class="item-en-carrito">
+          <img [src]="producto.imagen" [alt]="producto.nombre">
+
+          <div class="div-texto-items-carrito">
+            <div class="items-carrito-texto-izq">
+              <h4 class="texto-centrado nombre-item-carrito">{{ producto.nombre }}</h4>
+
+              <div class="div-cantidad-item-carrito">
+                <button
+                  type="button"
+                  class="btn-disminuir-cantidad"
+                  (click)="cartService.disminuirItem(producto.id)"
+                >
+                  -
+                </button>
+                <h6 class="cantidad-item-carrito">{{ producto.cantidad }}</h6>
+                <button
+                  type="button"
+                  class="btn-aumentar-cantidad"
+                  (click)="cartService.aumentarItem(producto.id)"
+                >
+                  +
+                </button>
+                <button
+                  type="button"
+                  class="btn-eliminar-item"
+                  (click)="cartService.eliminarItem(producto.id)"
+                >
+                  <img class="img-eliminar-item" src="iconos/icono-basura.png" alt="Eliminar">
+                </button>
+              </div>
+            </div>
+
+            <h5 class="texto-centrado precio-item-carrito">
+              {{ cartService.formatearPrecio(producto.precio * producto.cantidad) }}
+            </h5>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+ <div class="resumen-carrito-temporal">
+    <h3 class="texto-centrado">Resumen de la orden</h3>
+    <ul>
+      <li>
+        <h5>Subtotal: </h5>
+        <h5 id="subtotal">{{ cartService.formatearPrecio(cartService.subtotal()) }}</h5>
+      </li>
+      <li>
+        <h5>Descuentos: </h5>
+        <h5>{{ cartService.formatearPrecio(0) }}</h5>
+      </li>
+      <li>
+        <h5>Envio: </h5>
+        <h5>
+          @if (cartService.costoEnvio() === 0 && cartService.subtotal() > 0) {
+            Gratis
+          } @else {
+            {{ cartService.formatearPrecio(cartService.costoEnvio()) }}
+          }
+        </h5>
+      </li>
+      <li>
+        <h5>Total estimado: </h5>
+        <h5 id="total-a-pagar">{{ cartService.formatearPrecio(cartService.total()) }}</h5>
+      </li>
+    </ul>
+    <button type="button" class="boton-fondo-rosado boton-comprar">Comprar</button>
+  </div>

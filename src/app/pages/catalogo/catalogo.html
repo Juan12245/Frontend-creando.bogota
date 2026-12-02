@@ -1,0 +1,52 @@
+<section class="catalogo-container">
+  <div class="catalogo-header">
+    <div>
+      <h2 class="catalogo-titulo">{{ titulo() }}</h2>
+    </div>
+
+    <div class="catalogo-filtros">
+      
+   
+    </div>
+  </div>
+
+  @if (productosFiltrados().length === 0) {
+    <div class="catalogo-vacio">
+      <p>Aún no hay productos disponibles en esta categoría.</p>
+      <a routerLink="/productos" class="btn-ver-todos">Ver todos los productos</a>
+    </div>
+  } @else {
+    <div class="productos-grid">
+      @for (producto of productosFiltrados(); track producto.id) {
+        <article class="producto-card">
+          <div class="producto-img-wrapper">
+            <img
+              [src]="producto.imagen"
+              [alt]="producto.nombre"
+              class="producto-img"
+            />
+            <span class="producto-categoria-tag">{{ producto.categoria }}</span>
+          </div>
+
+          <div class="producto-body">
+            <h3 class="producto-nombre">{{ producto.nombre }}</h3>
+
+            <div class="producto-footer">
+              <span class="producto-precio">
+                {{ formatearPrecio(producto.precio) }}
+              </span>
+
+              <button
+                type="button"
+                class="btn-agregar-producto"
+                (click)="agregar(producto.id)"
+              >
+                Agregar
+              </button>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,41 @@
+<div class="row">
+    <div 
+    class="no-task"
+    *ngIf="tasks().length === 0"
+    >
+No hay tareas
+    </div>
+
+    
+<div class="tareas"
+*ngFor="let task of tasks()"
+>
+
+    <div class="tarea">
+        <h4 class="titulo">
+            {{task.titulo}}
+        </h4>
+    <!--Tarea completada-->
+        <p class="tarea-pendiente" *ngIf="!task.completada">
+                Pendiente
+        </p>
+    <!--Tarea Pendiente-->
+        <p class="tarea-completada" *ngIf="task.completada">
+                Completada
+        </p>
+
+        <div class="botones">
+            <button class=" btn-reabrir-completar-tarea">
+            {{task.completada? `reabrir` : `Completar`}}
+            </button>
+            
+            <button class="eliminar">
+                Eliminar
+            </button>
+        </div>
+    </div>
+
+
+</div>
+
+</div>

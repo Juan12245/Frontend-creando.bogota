@@ -1,0 +1,127 @@
+<!--==================================HERO=================================================-->
+<div class="hero">
+    <div class="overlay">
+        <div class="texto-hero">
+            <h2 class="texto-normal-negro texto-centrado">Crea historias</h2>
+            <h2 class="texto-cursivo-rosa texto-centrado">con tus manos</h2>
+            <p class="texto-centrado">Moldes y muñecos para dar vida a tus ideas</p>
+            <button type="button" class="boton-fondo-rosado" routerLink="/moldes">VER MOLDES</button>
+        </div>
+    </div>
+</div>
+
+<!--===================================main============================================-->
+<main>
+    <!--==================================BENEFICIOS==============================-->
+    <div class="div-padre-horizontal-flex">
+        <div class="item-beneficios-pagina">
+            <img src="iconos/corazon.png" alt="" class="icono-beneficios-pagina icono">
+            <h5>Modelos paso a paso faciles de seguir</h5>
+        </div>
+        <hr>
+        <div class="item-beneficios-pagina">
+            <img src="iconos/descargas.png" alt="" class="icono-beneficios-pagina icono">
+            <h5>Descargas inmediatas</h5>
+        </div>
+        <hr>
+        <div class="item-beneficios-pagina">
+            <img src="iconos/hoja.png" alt="" class="icono-beneficios-pagina icono">
+            <h5>Materiales de alta calidad</h5>
+        </div>
+        <hr>
+        <div class="item-beneficios-pagina">
+            <img src="iconos/casa.png" alt="" class="icono-beneficios-pagina icono">
+            <h5>Hecho con amor en Bogotá</h5>
+        </div>
+        <hr>
+        <div class="item-beneficios-pagina">
+            <img src="iconos/seguridad.png" alt="" class="icono-beneficios-pagina icono">
+            <h5>Pago seguro y protegido</h5>
+        </div>
+    </div>
+
+    <!--=========================================CATEGORIAS=====================================-->
+    <h3 class="texto-centrado">Explora nuestras categorias</h3>
+    <section class="categorias-contenedor div-padre-horizontal-flex">
+        <div class="categoria-item">
+            <img src="imagenes-general/productos/oso/oso editoado 2.jpg" alt="Moldes">
+            <h4 class="texto-centrado">Moldes</h4>
+            <h5 class="texto-centrado">Descarga y empieza a crear</h5>
+            <button type="button"  routerLink="/moldes">VER MÁS</button>
+        </div>
+        <div class="categoria-item">
+            <img src="imagenes-general/productos/oso/oso editoado 2.jpg" alt="Muñecos">
+            <h4 class="texto-centrado">Muñecos</h4>
+            <h5 class="texto-centrado">Hechos a mano con amor</h5>
+            <button type="button" routerLink="/munecos">VER MÁS</button>
+        </div>
+        <div class="categoria-item">
+            <img src="imagenes-general/productos/oso/oso editoado 2.jpg" alt="Kits">
+            <h4 class="texto-centrado">Kits</h4>
+            <h5 class="texto-centrado">Todo lo que necesitas en un solo paquete</h5>
+            <button type="button" routerLink="/kits">VER MÁS</button>
+        </div>
+        <div class="categoria-item">
+            <img src="imagenes-general/productos/oso/oso editoado 2.jpg" alt="Accesorios">
+            <h4 class="texto-centrado">Accesorios</h4>
+            <h5 class="texto-centrado">Detalles que hacen la diferencia</h5>
+            <button type="button" routerLink="/accesorios">VER MÁS</button>
+        </div>
+        <div class="categoria-item">
+            <img src="imagenes-general/productos/oso/oso editoado 2.jpg" alt="Tutoriales">
+            <h4 class="texto-centrado">Tutoriales</h4>
+            <h5 class="texto-centrado">Aprende y mejora tus creaciones</h5>
+            <button type="button" routerLink="/tutoriales">VER MÁS</button>
+        </div>
+    </section>
+
+    <!--==========================NUEVO CLIENTE======================================-->
+    <section class="cx-nuevo div-padre-horizontal-flex">
+        <div class="texto-bienvenida">
+            <h4>¿Nuevo por aqui?</h4>
+            <p>Descarga gratis nuestro molde de bienvenida</p>
+            <button type="button" class="boton-fondo-rosado">LO QUIERO</button>
+        </div>
+
+        <div>
+            <img src="iconos/video.png" alt="" class="img-cx-nuevo icono">
+            <p>Tutoriales en video</p>
+        </div>
+        <div>
+            <img src="iconos/comunidad.png" alt="" class="img-cx-nuevo icono">
+            <p>Comunidad creativa</p>
+        </div>
+        <div>
+            <img src="iconos/idea.png" alt="" class="img-cx-nuevo icono">
+            <p>Tips y consejos</p>
+        </div>
+        <div>
+            <img src="iconos/mensaje.png" alt="" class="img-cx-nuevo icono">
+            <p>Novedades y descuentos</p>
+        </div>
+    </section>
+
+    <!--==========================Productos==================================-->
+    <h3 class="texto-centrado">Mas vendidos</h3>
+    <a  class="ver-productos" routerLink="/productos">VER TODOS LOS PRODUCTOS →</a>
+    <section class="Productos-contenedor div-padre-horizontal-flex">
+       @for (producto of productosDestacados(); track producto.id) {
+
+            <div class="Productos-item">
+                <img [src]="producto.imagen" [alt]="producto.nombre">
+                <h4 class="texto-centrado">{{ producto.nombre }}</h4>
+                <div class="precio-item">
+                    <h5 class="texto-centrado">{{  producto.precio }}</h5>
+                    <button
+                        type="button"
+                        class="btn-agregar-al-carrito"
+                        [attr.data-id]="producto.id"
+                        (click)="agregar(producto.id)"
+                    >
+                        Agregar
+                    </button>
+                </div>
+            </div>
+        }
+    </section>
+</main>

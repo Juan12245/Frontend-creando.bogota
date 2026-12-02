@@ -1,0 +1,19 @@
+<app-navbar></app-navbar>
+<router-outlet></router-outlet>
+<app-footer></app-footer>
+
+@if (authModal.isLoginOpen()) {
+  <div class="modal-backdrop-login" (click)="authModal.closeLogin()">
+    <div class="modal-contenedor-login" (click)="$event.stopPropagation()">
+      <app-login></app-login>
+    </div>
+  </div>
+}
+
+@if (authModal.isRegisterOpen()) {
+  <div class="modal-backdrop-login" (click)="authModal.closeRegister()">
+    <div class="modal-contenedor-login" (click)="$event.stopPropagation()">
+      <app-register></app-register>
+    </div>
+  </div>
+}
