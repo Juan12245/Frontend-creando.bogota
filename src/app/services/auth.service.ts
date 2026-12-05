@@ -23,14 +23,14 @@ export class AuthService {
 
   registrar(usuario: User): Observable<any> {
     return this.http.post(
-      `http://localhost:3000/api/auth/registrar`,
+      `http://13.184.183.51:3000/api/auth/registrar`,
       usuario
     );
   }
 
   ingresar(credenciales: Pick<User, "email" | "password">): Observable<any> {
     return this.http.post(
-      `http://localhost:3000/api/auth/login`,
+      `http://13.184.183.51:3000/api/auth/login`,
       credenciales
     );
   }

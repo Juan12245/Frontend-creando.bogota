@@ -38,7 +38,7 @@ export class ProductosService {
       id: 3,
       nombre: 'Jirafa amigurumi',
       precio: 40000,
-      imagen: 'imagenes-general/productos/jirafa/jirafa-editada.jpg',
+      imagen: '/assets/imagenes-general/productos/jirafa/jirafa-editada.jpg',
       categoria: 'MUNECOS',
     },
     {
